@@ -1,0 +1,20 @@
+[
+    {
+        "question": "What is the main topic of this document?",
+        "expected_answer": "The document discusses multi-modal document intelligence.",
+        "context": ["This document covers approaches to building multi-modal document intelligence systems."],
+        "metadata": {"difficulty": "easy"}
+    },
+    {
+        "question": "Who are the key stakeholders mentioned?",
+        "expected_answer": "The engineering and data science teams are the primary stakeholders.",
+        "context": ["The engineering team will implement the system while data science will validate the models."],
+        "metadata": {"difficulty": "medium"}
+    },
+    {
+        "question": "What metrics should we track?",
+        "expected_answer": "Faithfulness, relevance, and latency are the key metrics.",
+        "context": ["System performance should be measured using faithfulness scores, answer relevance, and end-to-end latency."],
+        "metadata": {"difficulty": "easy"}
+    }
+]

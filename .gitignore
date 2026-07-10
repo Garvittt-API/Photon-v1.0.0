@@ -1,0 +1,70 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+*.whl
+
+# Environment & Secrets
+.env
+.env.local
+.env.production
+.env.staging
+*.pem
+*.key
+*.crt
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Testing
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Docker
+docker-compose.override.yml
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
+
+# Data (user-uploaded)
+data/
+uploads/
+minio-data/
+
+# Model cache
+models/
+.cache/
+sentence_transformers/
+
+# Neo4j data
+neo4j-data/
+neo4j-community-*/
+
+# Redis dump
+dump.rdb
+
+# Temp files
+*.tmp
+*.temp

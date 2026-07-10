@@ -1,0 +1,68 @@
+[project]
+name = "contextweaver"
+version = "0.1.0"
+description = "Multi-modal document intelligence & knowledge graph platform"
+requires-python = ">=3.11"
+dependencies = [
+    # ── Web Framework ──────────────────────────────────
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "python-multipart>=0.0.18",
+    
+    # ── Database ───────────────────────────────────────
+    "asyncpg>=0.30.0",
+    "pgvector>=0.3.0",
+    "neo4j>=5.27.0",
+    "redis>=5.2.0",
+    
+    # ── LLM & Embeddings ───────────────────────────────
+    "langchain>=0.3.0",
+    "langchain-core>=0.3.0",
+    "langchain-community>=0.3.0",
+    "langchain-openai>=0.2.0",
+    "langgraph>=0.2.0",
+    "sentence-transformers>=3.2.0",
+    "openai>=1.55.0",
+    
+    # ── Multi-modal Processing ─────────────────────────
+    "pymupdf>=1.24.0",
+    "pillow>=10.4.0",
+    
+    # ── Utilities ───────────────────────────────────────
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.6.0",
+    "python-dotenv>=1.0.0",
+    "httpx>=0.28.0",
+    "tenacity>=9.0.0",
+    "structlog>=24.4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "pytest-cov>=6.0",
+    "ruff>=0.8.0",
+    "streamlit>=1.40.0",
+    "requests>=2.32.0",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+asyncio_default_fixture_loop_scope = "session"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
