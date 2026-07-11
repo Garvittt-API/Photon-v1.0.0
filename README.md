@@ -1,8 +1,8 @@
-# ContextWeaver
+# Photon
 
 > Turn your documents into a smart knowledge base — ask questions, get answers with sources.
 
-ContextWeaver is an AI-powered document intelligence platform. Upload any document — PDFs, images, audio files, or plain text — and it will automatically extract, organize, and index the content. Then ask natural language questions and get accurate answers with cited sources from your documents.
+Photon is an AI-powered document intelligence platform. Upload any document — PDFs, images, audio files, or plain text — and it will automatically extract, organize, and index the content. Then ask natural language questions and get accurate answers with cited sources from your documents.
 
 ---
 

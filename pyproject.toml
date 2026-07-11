@@ -1,5 +1,5 @@
 [project]
-name = "contextweaver"
+name = "photon"
 version = "0.1.0"
 description = "Multi-modal document intelligence & knowledge graph platform"
 requires-python = ">=3.11"
