@@ -1,5 +1,5 @@
 [project]
-name = "photon"
+name = "contextweaver"
 version = "0.1.0"
 description = "Multi-modal document intelligence & knowledge graph platform"
 requires-python = ">=3.11"
@@ -62,6 +62,9 @@ asyncio_default_fixture_loop_scope = "session"
 [tool.mypy]
 python_version = "3.11"
 strict = true
+
+[project.scripts]
+photon = "contextweaver.__main__:main"
 
 [build-system]
 requires = ["hatchling"]
