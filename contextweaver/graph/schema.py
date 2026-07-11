@@ -18,7 +18,8 @@ SEED_QUERIES = [
 
 
 async def initialize_schema(client):
-    async with client.session() as session:
+    session = await client.session()
+    async with session:
         for query in SCHEMA_CONSTRAINTS:
             await session.run(query)
 

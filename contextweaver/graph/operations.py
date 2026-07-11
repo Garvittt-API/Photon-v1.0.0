@@ -8,7 +8,8 @@ class GraphOperations:
         self.client = client or GraphClient()
 
     async def create_document(self, doc_id: str, title: str, metadata: dict) -> str:
-        async with self.client.session() as session:
+        session = await self.client.session()
+        async with session:
             result = await session.run(
                 """
                 MERGE (d:Document {id: $doc_id})
@@ -32,7 +33,8 @@ class GraphOperations:
         chunk_index: int,
         metadata: dict,
     ) -> str:
-        async with self.client.session() as session:
+        session = await self.client.session()
+        async with session:
             result = await session.run(
                 """
                 MATCH (d:Document {id: $document_id})
@@ -56,7 +58,8 @@ class GraphOperations:
             return record["c.id"]
 
     async def create_entity(self, entity: Entity) -> str:
-        async with self.client.session() as session:
+        session = await self.client.session()
+        async with session:
             result = await session.run(
                 """
                 MERGE (e:Entity {name: $name})
@@ -73,7 +76,8 @@ class GraphOperations:
             return record["e.name"]
 
     async def create_relation(self, relation: Relation) -> None:
-        async with self.client.session() as session:
+        session = await self.client.session()
+        async with session:
             await session.run(
                 """
                 MATCH (source:Entity {name: $source})
@@ -91,7 +95,8 @@ class GraphOperations:
     async def link_chunk_to_entities(
         self, chunk_id: str, entity_names: list[str]
     ) -> None:
-        async with self.client.session() as session:
+        session = await self.client.session()
+        async with session:
             for name in entity_names:
                 await session.run(
                     """
@@ -106,7 +111,8 @@ class GraphOperations:
     async def search_entities(
         self, query: str, limit: int = 10
     ) -> list[dict]:
-        async with self.client.session() as session:
+        session = await self.client.session()
+        async with session:
             result = await session.run(
                 """
                 CALL db.index.fulltext.queryNodes('entity_fulltext', $query)
@@ -122,7 +128,8 @@ class GraphOperations:
             return [dict(record) async for record in result]
 
     async def get_entity_context(self, entity_name: str) -> dict:
-        async with self.client.session() as session:
+        session = await self.client.session()
+        async with session:
             result = await session.run(
                 """
                 MATCH (e:Entity {name: $name})
@@ -150,7 +157,8 @@ class GraphOperations:
     async def traverse_graph(
         self, start_entity: str, depth: int = 2
     ) -> dict:
-        async with self.client.session() as session:
+        session = await self.client.session()
+        async with session:
             result = await session.run(
                 """
                 MATCH path = (start:Entity {name: $start})-[*1..$depth]-(connected)
