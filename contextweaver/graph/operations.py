@@ -109,20 +109,20 @@ class GraphOperations:
                 )
 
     async def search_entities(
-        self, query: str, limit: int = 10
+        self, search_term: str, limit: int = 10
     ) -> list[dict]:
         session = await self.client.session()
         async with session:
             result = await session.run(
                 """
-                CALL db.index.fulltext.queryNodes('entity_fulltext', $query)
+                CALL db.index.fulltext.queryNodes('entity_fulltext', $search_term)
                 YIELD node, score
                 RETURN node.name AS name, node.type AS type,
                        node.description AS description, score
                 ORDER BY score DESC
                 LIMIT $limit
                 """,
-                query=query,
+                search_term=search_term,
                 limit=limit,
             )
             return [dict(record) async for record in result]
